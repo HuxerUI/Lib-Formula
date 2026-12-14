@@ -1,0 +1,29 @@
+[package]
+namespace   = "huxerui"
+name        = "formula"
+version     = "0.1.0"
+standard    = "c++23"
+description = "Pure C++ native TeX mathematical formula typesetting and vector rendering library for HuxerUI"
+license     = "MIT"
+repo        = "https://github.com/HuxerUI/Lib-Formula"
+
+[package.metadata.huxerui]
+library         = "HuxerUI::Formula"
+resources       = "resources"
+name            = "formula"
+id              = "org.huxerui.lib.formula"
+namespace       = "huxerui::formula"
+cpp_modules_gen = false
+
+[dependencies]
+huxerui.huxerui = "0.7.0"
+
+[targets.huxerui_formula]
+kind = "lib"
+
+[lib]
+path = "modules/formula.cppm"
+
+[build]
+sources      = []
+include_dirs = ["include"]

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=formula Preview
+Exec=example_formula
+Icon=example_formula
+Categories=Utility;
+Terminal=false
