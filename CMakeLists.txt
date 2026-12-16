@@ -16,9 +16,6 @@ option(HUXERUI_FORMULA_EMBED_DEFAULT_FONT "Embed the default Latin Modern Math O
 option(HUXERUI_FORMULA_BUILD_TESTS "Build Lib-Formula tests" OFF)
 
 include("${CMAKE_CURRENT_SOURCE_DIR}/HuxerUIProject.cmake")
-if (HUXERUI_PROJECT_PLAN_ONLY)
-    return()
-endif ()
 
 file(GLOB_RECURSE LIBRARY_SOURCE_FILES CONFIGURE_DEPENDS
         "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
@@ -29,13 +26,17 @@ file(GLOB_RECURSE LIBRARY_SOURCE_FILES CONFIGURE_DEPENDS
 huxerui_add_library(huxerui_formula
         SOURCES
             ${LIBRARY_SOURCE_FILES}
-        RESOURCES
-            resources
-        RESOURCE_NAMESPACE
-            huxerui_formula
+        PUBLIC_INCLUDES
+            "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
+            "$<INSTALL_INTERFACE:include>"
 )
 
 add_library(HuxerUI::Formula ALIAS huxerui_formula)
+
+huxerui_add_resources(huxerui_formula
+        ROOT resources
+        NAMESPACE huxerui_formula
+)
 
 if (HUXERUI_LIBRARY_GRAPH_ONLY)
     return()
@@ -43,10 +44,6 @@ endif ()
 
 set_target_properties(huxerui_formula PROPERTIES CXX_EXTENSIONS OFF POSITION_INDEPENDENT_CODE ON)
 target_compile_features(huxerui_formula PUBLIC cxx_std_20)
-target_include_directories(huxerui_formula PUBLIC
-        "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
-        "$<INSTALL_INTERFACE:include>"
-)
 target_compile_definitions(huxerui_formula PRIVATE
         HUXERUI_FORMULA_EMBED_DEFAULT_FONT=$<BOOL:${HUXERUI_FORMULA_EMBED_DEFAULT_FONT}>
 )
