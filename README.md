@@ -6,6 +6,23 @@ OpenType `MATH` table metrics and TeX box rules, and renders natively across all
 `Canvas`, `Drawing`, `VectorAsset`, and `Bitmap` with zero WebView dependency. Applications link `HuxerUI::Formula`
 and use the `huxerui::formula` namespace.
 
+## Showcase
+
+These six expressions use `DisplayFormula` at the same font size. Compare the placement of limits,
+the size of the delimiters, and the spacing inside nested fractions.
+
+| Gaussian integral | Exponential series |
+| :---: | :---: |
+| ![Integral of e to the negative x squared over the real line equals the square root of pi](docs/showcase/gaussian.png) | ![Power series for the exponential function](docs/showcase/series.png) |
+
+| Rotation matrix | Piecewise function |
+| :---: | :---: |
+| ![Two-dimensional rotation matrix for angle theta](docs/showcase/rotation.png) | ![Absolute value defined separately for nonnegative and negative inputs](docs/showcase/piecewise.png) |
+
+| Quadratic formula | Continued fraction |
+| :---: | :---: |
+| ![The two roots of a quadratic equation](docs/showcase/quadratic.png) | ![Golden ratio expressed as a continued fraction](docs/showcase/fraction.png) |
+
 ## Integration
 
 Use CMake 3.20 or later with an installed HuxerUI SDK (`find_package(HuxerUI CONFIG REQUIRED)`), or use `mcpp`
