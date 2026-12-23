@@ -31,14 +31,14 @@ UiTestOptions DefaultViewport() {
 
 void TestThemeAdaptationSnapshots() {
   const auto light_root = []() -> View {
-    return FlatTheme{
+    return HuxerTheme{
         Column{
             formula::DisplayFormula("e^{i\\pi} + 1 = 0").Key("euler"),
         }.With(CrossAlign(CrossAxisAlignment::Start)),
     };
   };
   const auto dark_root = []() -> View {
-    return FlatDarkTheme{
+    return HuxerDarkTheme{
         Column{
             formula::DisplayFormula("e^{i\\pi} + 1 = 0").Key("euler"),
         }.With(CrossAlign(CrossAxisAlignment::Start)),
@@ -89,7 +89,7 @@ void TestDisplayOverflowModes() {
   const auto root = []() -> View {
     const std::string wide_tex =
         "a_1 + a_2 + a_3 + a_4 + a_5 + a_6 + a_7 + a_8 + a_9 + a_{10} + a_{11} + a_{12} + a_{13} + a_{14} + a_{15}";
-    return FlatTheme{
+    return HuxerTheme{
         Column{
             formula::DisplayFormula(wide_tex)
                 .Overflow(formula::FormulaOverflow::ScaleDown)
@@ -121,7 +121,7 @@ void TestDisplayOverflowModes() {
 
 void TestStreamingErrorsAndSemantics() {
   const auto root = []() -> View {
-    return FlatTheme{
+    return HuxerTheme{
         Column{
             formula::InlineFormula("\\frac{1}{2")
                 .ErrorMode(formula::FormulaErrorMode::FallbackSource)

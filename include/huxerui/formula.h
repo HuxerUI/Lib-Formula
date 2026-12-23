@@ -48,7 +48,7 @@ struct FormulaBaselineKey {
 /// Omitted colors, sizes, and text families resolve dynamically from the active ThemeSpec.
 /// @code{.cpp}
 /// using namespace huxerui;
-/// ThemeDefinition theme = FlatThemeDefinition();
+/// ThemeDefinition theme = HuxerThemeDefinition();
 /// theme.Set(formula::FormulaStyle{
 ///     .display_overflow = formula::FormulaOverflow::ScaleDown,
 ///     .cache = std::make_shared<formula::FormulaCache>(),
@@ -102,7 +102,7 @@ struct FormulaConfig;
 
 /// @brief Declarative, theme-aware native mathematical formula View rendered via HuxerUI Canvas/Drawing.
 ///
-/// Automatically adapts foreground, error color, and font sizing to FlatTheme, FlatDarkTheme, MaterialTheme,
+/// Automatically adapts foreground, error color, and font sizing to HuxerTheme, HuxerDarkTheme, MaterialTheme,
 /// and MaterialDarkTheme switches. Configure Formula-specific fluent methods before calling View::With() or
 /// View::Key().
 /// @code{.cpp}

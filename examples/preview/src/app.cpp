@@ -39,9 +39,9 @@ namespace {
       }.With(Padding(16.0F), Spacing(14.0F), CrossAlign(CrossAxisAlignment::Stretch)));
 
   if (dark_mode.Get()) {
-    return FlatDarkTheme{std::move(body)};
+    return HuxerDarkTheme{std::move(body)};
   }
-  return FlatTheme{std::move(body)};
+  return HuxerTheme{std::move(body)};
 }
 
 } // namespace

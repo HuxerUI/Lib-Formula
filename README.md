@@ -100,11 +100,11 @@ View EquationCard() {
 ### Theme styling and Environment overrides
 
 `Formula` reads `ThemeSpec` and `FormulaStyle` from the active composition `Environment`, adapting ink and error
-colors automatically to `FlatTheme`, `FlatDarkTheme`, `MaterialTheme`, and `MaterialDarkTheme`. Override defaults
+colors automatically to `HuxerTheme`, `HuxerDarkTheme`, `MaterialTheme`, and `MaterialDarkTheme`. Override defaults
 globally or per subtree with `ThemeDefinition::Set()` or `ProvideEnvironment()`:
 
 ```cpp
-ThemeDefinition theme = FlatThemeDefinition();
+ThemeDefinition theme = HuxerThemeDefinition();
 theme.Set(formula::FormulaStyle{
     .display_overflow = formula::FormulaOverflow::ScaleDown,
     .error_mode = formula::FormulaErrorMode::FallbackSource,
