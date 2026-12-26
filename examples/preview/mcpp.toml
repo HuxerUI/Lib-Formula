@@ -7,9 +7,10 @@ standard = "c++23"
 [package.metadata.huxerui]
 name = "formula Preview"
 id   = "org.huxerui.lib.formula.preview"
+resources = "resources"
 
 [dependencies]
-huxerui.huxerui = "0.9.5"
+huxerui.huxerui = "0.9.6"
 huxerui.formula = { path = "../.." }
 
 # `app` is a program on the desktop and the Web and the application's shared library on Android.
